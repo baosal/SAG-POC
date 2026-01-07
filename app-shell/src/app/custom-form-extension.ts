@@ -1,42 +1,75 @@
 import { h } from "preact";
+import { useEffect, useRef } from "preact/hooks";
+
+function ParcelPlaceholder(props: any) {
+  const { parcel, parcelProps } = props;
+  const elRef = useRef<HTMLDivElement>(null);
+
+  const setRef = (el: HTMLDivElement | null) => {
+    elRef.current = el;
+    if (!el) {
+      return;
+    }
+
+    (el as any).__singleSpaParcelProps = parcelProps;
+
+    el.dispatchEvent(
+      new CustomEvent("single-spa-parcel-props", {
+        detail: { parcel, props: parcelProps },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  };
+
+  useEffect(() => {
+    const el = elRef.current;
+    if (!el) {
+      return;
+    }
+    (el as any).__singleSpaParcelProps = parcelProps;
+
+    el.dispatchEvent(
+      new CustomEvent("single-spa-parcel-props", {
+        detail: { parcel, props: parcelProps },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }, [parcel, parcelProps]);
+
+  // Avoid introducing extra layout boxes; the parcel will render inside.
+  return h("div", {
+    ref: setRef as any,
+    style: "display: contents",
+    "data-parcel": parcel,
+  });
+}
 
 // 1. Define the React/Preact Component separately
 function CustomSearchComponent(props: any) {
-  const { field, value, disabled, readonly, onChange } = props;
+  const parcelProps = {
+    ...props,
+    getToken: () =>
+      (window as any).getToken ? (window as any).getToken() : "",
+  };
 
-  return h("custom-search", {
-    class: "fjs-form-field custom-search",
-    label: field.label,
-    // Explicitly pass only what we need.
-    // Spreading ...props passes 'field' object as an attribute, causing "[object Object]"
-    disabled,
-    readonly,
-    onchange: (event: any) => {
-      // handle change
-      const newValue =
-        event.detail !== undefined ? event.detail : event.target.value;
-      console.log("Custom search changed", newValue);
-      onChange && onChange({ value: newValue });
-    },
+  return h(ParcelPlaceholder as any, {
+    parcel: "search",
+    parcelProps,
   });
 }
 
 function CustomRangeComponent(props: any) {
-  const { field, value, disabled, readonly, onChange } = props;
+  const parcelProps = {
+    ...props,
+    getToken: () =>
+      (window as any).getToken ? (window as any).getToken() : "",
+  };
 
-  return h("custom-range", {
-    class: "fjs-form-field custom-range",
-    label: field.label,
-    value,
-    disabled,
-    readonly,
-    onchange: (event: any) => {
-      // handle change
-      const newValue =
-        event.detail !== undefined ? event.detail : event.target.value;
-      console.log("Custom range changed", newValue);
-      onChange && onChange({ value: newValue });
-    },
+  return h(ParcelPlaceholder as any, {
+    parcel: "range",
+    parcelProps,
   });
 }
 

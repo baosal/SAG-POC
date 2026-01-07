@@ -4,27 +4,15 @@
     <p class="subtitle">Your content will appear here.</p>
     <div class="wc-host">
       <div class="col">
-        <h2>Render by Web Components</h2>
-
-        <div class="demo-block">
-          <h3>Custom Search</h3>
-          <custom-search
-            [getToken]="getToken"
-            (onChange)="onChangeSearch($event)"
-          ></custom-search>
-        </div>
-
-        <div class="demo-block">
-          <h3>Custom Range</h3>
-          <custom-range
-            [getToken]="getToken"
-            (onChange)="onChangeRange($event)"
-          ></custom-range>
-        </div>
+        <h2>Render by Webcomponent</h2>
       </div>
       <div class="col">
         <h2>Render by form-js</h2>
-        <div class="wc-formcontainer" #formContainer></div>
+        <div
+          class="wc-formcontainer"
+          #formContainer
+          [formJsParcelHost]="parcels"
+        ></div>
       </div>
       <div class="col">
         <h2>Render from NPM Module</h2>

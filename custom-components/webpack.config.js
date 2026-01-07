@@ -4,41 +4,51 @@ const CopyPlugin = require("copy-webpack-plugin");
 
 module.exports = (env = {}) => {
   const isWc = env.wc === "true" || env.wc === true;
+  const isParcels = env.parcels === "true" || env.parcels === true;
 
   return {
     mode: "development",
 
-    entry: isWc ? "./app/extension/render/index.wc.js" : "./app/index.js",
+    entry: isWc
+      ? "./app/extension/render/index.wc.js"
+      : isParcels
+      ? "./app/extension/render/parcels/index.js"
+      : "./app/index.js",
 
     output: {
       path: path.join(__dirname, "public"),
-      filename: isWc ? "custom-components.js" : "index.js",
+      filename: isWc
+        ? "custom-components.js"
+        : isParcels
+        ? "parcels.js"
+        : "index.js",
 
-      ...(isWc && {
+      ...((isWc || isParcels) && {
         library: { type: "module" },
       }),
     },
 
-    ...(isWc && {
+    ...((isWc || isParcels) && {
       experiments: { outputModule: true },
     }),
 
-    devtool: isWc ? false : "source-map",
+    devtool: isWc || isParcels ? false : "source-map",
 
-    devServer: isWc
-      ? undefined
-      : {
-          static: {
-            directory: path.join(__dirname, "public"),
+    devServer:
+      isWc || isParcels
+        ? undefined
+        : {
+            static: {
+              directory: path.join(__dirname, "public"),
+            },
+            hot: true,
+            historyApiFallback: true,
+            allowedHosts: "all",
+            client: {
+              overlay: true,
+            },
+            watchFiles: ["app/**/*"],
           },
-          hot: true,
-          historyApiFallback: true,
-          allowedHosts: "all",
-          client: {
-            overlay: true,
-          },
-          watchFiles: ["app/**/*"],
-        },
 
     module: {
       rules: [
@@ -60,14 +70,15 @@ module.exports = (env = {}) => {
         },
         {
           test: /\.css$/,
-          use: isWc
-            ? {
-                loader: "css-loader",
-                options: {
-                  exportType: "string",
-                },
-              }
-            : ["style-loader", "css-loader"],
+          use:
+            isWc || isParcels
+              ? {
+                  loader: "css-loader",
+                  options: {
+                    exportType: "string",
+                  },
+                }
+              : ["style-loader", "css-loader"],
         },
         {
           test: /\.svg$/,
@@ -77,7 +88,7 @@ module.exports = (env = {}) => {
     },
 
     plugins: [
-      ...(!isWc
+      ...(!isWc && !isParcels
         ? [
             new CopyPlugin({
               patterns: [{ from: "app/index.html", to: "." }],

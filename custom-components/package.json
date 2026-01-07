@@ -3,11 +3,18 @@
   "version": "0.0.1",
   "main": "public/custom-components.js",
   "files": [
-    "public/custom-components.js"
+    "public/custom-components.js",
+    "public/parcels.js"
   ],
+  "exports": {
+    ".": "./public/custom-components.js",
+    "./parcels": "./public/parcels.js"
+  },
   "scripts": {
     "all": "run-s build",
     "build": "webpack --env wc=true",
+    "build:parcels": "webpack --env parcels=true",
+    "prepare": "npm run build:parcels",
     "start": "run-s build serve",
     "dev": "webpack serve --mode development --hot --static public --watch-files app/**",
     "serve": "sirv public --dev"
@@ -30,12 +37,20 @@
     "webpack-dev-server": "^5.2.2"
   },
   "dependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/plugin-transform-react-jsx": "^7.27.1",
+    "@babel/preset-env": "^7.28.5",
     "@bpmn-io/form-js": "^1.17.0",
     "@bpmn-io/properties-panel": "^3.12.0",
+    "babel-loader": "^10.0.0",
     "classnames": "^2.3.2",
+    "css-loader": "^6.8.1",
     "diagram-js": "^12.7.0",
     "htm": "^3.1.1",
     "min-dash": "^4.1.1",
-    "preact-custom-element": "^4.6.0"
+    "preact-custom-element": "^4.6.0",
+    "raw-loader": "^4.0.2",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
   }
 }
