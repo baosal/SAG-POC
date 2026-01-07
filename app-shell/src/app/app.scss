@@ -1,0 +1,86 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #e5e7eb;
+}
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.panel {
+  background: #fff;
+  min-width: 720px;
+  width: fit-content;
+  border-radius: 12px;
+  padding: 48px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: 28px;
+  color: #1f2937;
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  margin: 0;
+  color: #4b5563;
+  font-size: 16px;
+}
+
+.wc-host {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  text-align: left;
+}
+
+.col {
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+.demo-block {
+  margin-bottom: 24px;
+
+  h3 {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  // Ensure custom components have some spacing/container if needed
+  custom-search,
+  custom-range {
+    display: block;
+    border: 1px solid #e5e7eb;
+    padding: 12px;
+    border-radius: 6px;
+  }
+}
+
+.wc-formcontainer {
+  background: #f9fafb;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  padding: 16px;
+  min-height: 200px;
+}

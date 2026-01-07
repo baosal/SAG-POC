@@ -1,0 +1,41 @@
+{
+  "name": "custom-components",
+  "version": "0.0.1",
+  "main": "public/custom-components.js",
+  "files": [
+    "public/custom-components.js"
+  ],
+  "scripts": {
+    "all": "run-s build",
+    "build": "webpack --env wc=true",
+    "start": "run-s build serve",
+    "dev": "webpack serve --mode development --hot --static public --watch-files app/**",
+    "serve": "sirv public --dev"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/plugin-transform-react-jsx": "^7.27.1",
+    "@babel/preset-env": "^7.28.5",
+    "babel-loader": "^10.0.0",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "eslint": "^8.51.0",
+    "eslint-plugin-bpmn-io": "^1.0.0",
+    "npm-run-all": "^4.1.5",
+    "raw-loader": "^4.0.2",
+    "sirv-cli": "^2.0.2",
+    "style-loader": "^3.3.3",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.2.2"
+  },
+  "dependencies": {
+    "@bpmn-io/form-js": "^1.17.0",
+    "@bpmn-io/properties-panel": "^3.12.0",
+    "classnames": "^2.3.2",
+    "diagram-js": "^12.7.0",
+    "htm": "^3.1.1",
+    "min-dash": "^4.1.1",
+    "preact-custom-element": "^4.6.0"
+  }
+}

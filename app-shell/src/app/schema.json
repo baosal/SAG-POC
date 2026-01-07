@@ -1,0 +1,8 @@
+{
+  "type": "default",
+  "components": [
+    { "type": "custom-search", "key": "search", "label": "Search" },
+    { "type": "custom-range", "key": "range", "label": "Range" },
+    { "type": "number", "key": "number", "label": "Number" }
+  ]
+}

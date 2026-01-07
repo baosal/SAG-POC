@@ -1,0 +1,27 @@
+{
+  "components": [
+    {
+      "label": "Search",
+      "type": "search",
+      "layout": {
+        "row": "Row_0yj8eo9",
+        "columns": null
+      },
+      "id": "Field_0te8c24",
+      "key": "search_u4ptgx"
+    },
+    {
+      "label": "Range",
+      "type": "range",
+      "layout": {
+        "row": "Row_1s14ozw",
+        "columns": null
+      },
+      "id": "Field_0whgqf3",
+      "key": "range_jt0hgj"
+    }
+  ],
+  "type": "default",
+  "id": "Form_0i0q5nm",
+  "schemaVersion": 19
+}
